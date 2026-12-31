@@ -14,11 +14,11 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const argv = process.argv.slice(2);
 const arg = (n, d) => argv.find((a) => a.startsWith(`--${n}=`))?.slice(n.length + 3) ?? d;
 const { createServer } = await import("vite");
-const server = await createServer({ root: ROOT, logLevel: "error", server: { port: 5197, strictPort: false } });
+const server = await createServer({ root: ROOT, logLevel: "error", server: { host: "localhost", port: 5197, strictPort: false } });
 await server.listen();
 const url = `http://localhost:${server.httpServer.address().port}/?shoot&q=${arg("q", "low")}`;
 const browser = await chromium.launch({
-  executablePath: process.env.CHROME ?? "/opt/pw-browsers/chromium-1194/chrome-linux/chrome",
+  executablePath: process.env.CHROME || chromium.executablePath(),
   headless: true,
   args: ["--use-angle=swiftshader", "--use-gl=angle", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"],
 });

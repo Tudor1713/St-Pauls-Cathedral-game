@@ -103,13 +103,13 @@ export const POSES = {
 
 async function startVite() {
   const { createServer } = await import("vite");
-  const server = await createServer({ root: ROOT, logLevel: "error", server: { port: 5199, strictPort: false } });
+  const server = await createServer({ root: ROOT, logLevel: "error", server: { host: "localhost", port: 5199, strictPort: false } });
   await server.listen();
   const addr = server.httpServer.address();
   return { server, url: `http://localhost:${addr.port}/` };
 }
 
-const chromePath = process.env.CHROME ?? "/opt/pw-browsers/chromium-1194/chrome-linux/chrome";
+const chromePath = process.env.CHROME || chromium.executablePath();
 let vite = null;
 let base = arg("url", "");
 if (!base) {

@@ -1,14 +1,35 @@
-# St Paul's Cathedral · 圣保罗大教堂 3D 观景漫游
+# 圣保罗大教堂 · St Paul’s Cathedral
 
-A first-person sightseeing walk around, into and up St Paul's Cathedral, London — built at true
-scale in the browser with three.js.
+[下载浏览器版](https://github.com/Tudor1713/St-Pauls-Cathedral-game/releases/latest) · [运行方法](#运行--running) · [操作](#操作--controls) · [路线检查](#工具--tools)
 
-一款以伦敦圣保罗大教堂为核心的第一人称 3D 观景游戏：按真实比例复刻教堂与周边街区，可在广场环绕观赏、穿过各个大门进入教堂、沿 528 级台阶登上金廊俯瞰伦敦。
+从伦敦的卢德盖特山走到西门，穿过长长的中殿，在穹顶正下方抬头看。再往上，视线从室内的马赛克转向石廊外的城市。走完第 528 级台阶，就到了金廊。
+
+![圣保罗大教堂与伦敦周边街区鸟瞰](docs/gallery/aerial.png)
+
+*A first-person walk through St Paul’s Cathedral in London, from the west entrance to the Golden Gallery. Built with Three.js and TypeScript.*
+
+## 从中殿到金廊
+
+| 西门向东 · 中殿 | 穹顶下 · 拱券 |
+| --- | --- |
+| ![从西门望向中殿](docs/gallery/naveEast.png) | ![从交叉厅仰望穹顶](docs/gallery/crossingWide.png) |
+| **唱诗席**　沿中轴走向高坛 | **金廊**　伦敦天际线 |
+| ![唱诗席与高坛](docs/gallery/choir.png) | ![金廊向外眺望伦敦](docs/gallery/golden.png) |
+
+经过管风琴、浮雕或油画时按 `E` 读中英介绍。登高途中，回音廊在第 257 级，石廊在第 376 级，金廊在第 528 级。也可以从菜单传送，按 `T` 更换时段，再用 `P` 隐藏界面拍照。
 
 ## 运行 · Running
 
+下载发行页的 ZIP，解压到一个文件夹。在含有 `index.html` 的目录启动静态服务器，浏览器打开 <http://127.0.0.1:8080/>。
+
 ```bash
-npm install
+python -m http.server 8080 --bind 127.0.0.1
+```
+
+从源码运行需要 Node.js 22.12+。以下命令分别用于开发与打包。
+
+```bash
+npm ci
 npm run dev        # 开发服务器 http://localhost:5173
 npm run build      # 类型检查 + 生产构建到 dist/（相对路径，可部署到任意子目录）
 npm run preview
@@ -55,6 +76,9 @@ npm run preview
 
 ## 工具 · Tools
 
+测试脚本默认使用 Playwright 安装的 Chromium，也可将 `CHROME` 设为本机 Chrome 的可执行文件路径。安装依赖后，首次使用可运行 `npx playwright-core install chromium`。
+
+
 - `node tools/route.mjs` — 无头浏览器自动行走：从卢德盖特山经西大门登顶再下来，并逐一穿过每扇大门、走唱诗席到祭坛、绕三层观景廊一圈；卡住或坠落即失败。
 - `node tools/shoot.mjs --tag=x --poses=west,organ,apse` — 按预设机位截图到 `shots/`。
 - `node tools/relief.mjs conversion arms phoenix` — 单独预览浮雕（`tools/relief.html`）。
@@ -68,3 +92,5 @@ npm run preview
 - 浮雕为高度场雕刻（`src/geo/relief.ts`）：人物、马、翅膀、花叶、文字等图元按层叠加，烘焙凹陷阴影；小件以实例化方式大量复用。
 - 马赛克与油画在加载时用 Canvas 程序化绘制（`src/gfx/art.ts`），马赛克材质逐块采样并让金色镶嵌片呈金属反光。
 - 静态双级联太阳阴影、大气散射天空与空气透视、室内外曝光自适应、BVH 碰撞与悬浮胶囊角色控制。
+
+周边地图数据来自 [OpenStreetMap 贡献者](https://www.openstreetmap.org/copyright)，按 ODbL 1.0 授权。

@@ -3,9 +3,9 @@
 import { chromium } from "playwright-core";
 const expr = process.argv[2] ?? "window.__stpauls.stats()";
 const { createServer } = await import("vite");
-const server = await createServer({ logLevel: "error", server: { port: 5198 } });
+const server = await createServer({ logLevel: "error", server: { host: "localhost", port: 5198 } });
 await server.listen();
-const browser = await chromium.launch({ executablePath: process.env.CHROME ?? "/opt/pw-browsers/chromium-1194/chrome-linux/chrome", headless: true, args: ["--use-angle=swiftshader", "--use-gl=angle", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
+const browser = await chromium.launch({ executablePath: process.env.CHROME || chromium.executablePath(), headless: true, args: ["--use-angle=swiftshader", "--use-gl=angle", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
 try {
   const page = await browser.newPage({ viewport: { width: 640, height: 360 } });
   page.on("pageerror", (e) => console.error("pageerror", e.message));

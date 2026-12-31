@@ -10,11 +10,11 @@ const argv = process.argv.slice(2);
 const names = argv.filter((a) => !a.startsWith("--"));
 const opt = (n, d) => argv.find((a) => a.startsWith(`--${n}=`))?.slice(n.length + 3) ?? d;
 const { createServer } = await import("vite");
-const server = await createServer({ root: ROOT, logLevel: "error", server: { port: 5198, strictPort: false } });
+const server = await createServer({ root: ROOT, logLevel: "error", server: { host: "localhost", port: 5198, strictPort: false } });
 await server.listen();
 const base = `http://localhost:${server.httpServer.address().port}/tools/relief.html`;
 const browser = await chromium.launch({
-  executablePath: process.env.CHROME ?? "/opt/pw-browsers/chromium-1194/chrome-linux/chrome",
+  executablePath: process.env.CHROME || chromium.executablePath(),
   args: ["--use-angle=swiftshader", "--use-gl=angle", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"],
 });
 await fs.mkdir(path.join(ROOT, "shots"), { recursive: true });
